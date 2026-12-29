@@ -74,4 +74,6 @@ This repository contains only documentation and tools. It does not include games
 
 ## License
 
-Not decided yet. Until there is a `LICENSE` file, no permission to use or redistribute is granted.
+OXP is a public and free specification. Everything in this repository, including the specification, the guides and the verifier, is under the [MIT license](LICENSE): anyone can use, implement, modify and share it, for any purpose.
+
+Please use the name OXP and the `.oxp` extension only for files and tools that follow the [specification](SPEC.md). If you change the format in an incompatible way, give it another name and another magic, so that nobody mistakes one for the other. This is a request, not an extra license condition.

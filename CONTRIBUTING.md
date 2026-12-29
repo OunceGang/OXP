@@ -17,6 +17,10 @@ A change to the specification must also update:
 
 A section type number is never reused with another meaning.
 
+## License of contributions
+
+By contributing, you agree that your contribution is distributed under the repository's [MIT license](LICENSE).
+
 ## What is needed most
 
 - **A dump of a Switch 2 Edition**, to confirm that A is Switch 1 and B is Switch 2. The `oxp-edition-program` lines of `KaiDump.log` are enough.

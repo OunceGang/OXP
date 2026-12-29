@@ -13,6 +13,7 @@ While the major version is 0, two versions may be incompatible with each other. 
 - The identity no longer depends on the tool that created the package.
 - Signature verification, references, salvage mode and separate updates are now defined.
 - New test cases T8 to T11.
+- The specification and its tools are released under the MIT license.
 
 ## 0.5
 

@@ -448,7 +448,11 @@ A reference implementation in C++20 will be provided, covering reading, one-pass
 
 ## 21. License and rights
 
-This format specification is distributed for technical use. The marks mentioned (zstd, SHA-256, RSA) belong to their respective standards and authors.
+This is a public and free specification, distributed under the MIT license (see [LICENSE](LICENSE)). Anyone may implement it, for any purpose and without asking for permission.
+
+Only files and tools that conform to this specification should be called OXP. An incompatible variant should use a different name, extension and magic. This is a request to protect interoperability, not an additional license condition.
+
+The marks mentioned (zstd, SHA-256, RSA) belong to their respective standards and authors.
 
 ## 22. Package identity
 
