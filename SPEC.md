@@ -444,7 +444,9 @@ Fields marked "Reserved" MUST be written as zeros by the generator and MUST be i
 
 ## 20. Reference implementation
 
-A reference implementation in C++20 will be provided, covering reading, one-pass writing, integrity validation and test vector generation.
+There is no complete reference implementation yet. This repository includes a verifier, [`tools/oxp-verify.mjs`](tools/oxp-verify.mjs), which checks integrity and conformance but does not write or extract packages.
+
+If the verifier and this specification disagree, the specification prevails.
 
 ## 21. License and rights
 
