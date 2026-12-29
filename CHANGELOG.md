@@ -15,6 +15,7 @@ While the major version is 0, two versions may be incompatible with each other. 
 - New test cases T8 to T11.
 - The specification and its tools are released under the MIT license.
 - The verifier moves to its own repository, [oxp-verify](https://github.com/OunceGang/oxp-verify).
+- The README and the guides are available in Spanish, French, Italian, German, Brazilian Portuguese, Simplified Chinese and Russian.
 
 ## 0.5
 

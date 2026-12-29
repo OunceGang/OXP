@@ -1,5 +1,7 @@
 # Inside an OXP file
 
+**English** · [Español](../i18n/es/structure.md) · [Français](../i18n/fr/structure.md) · [Italiano](../i18n/it/structure.md) · [Deutsch](../i18n/de/structure.md) · [Português (Brasil)](../i18n/pt-BR/structure.md) · [简体中文](../i18n/zh-CN/structure.md) · [Русский](../i18n/ru/structure.md)
+
 This document is an introduction. If anything differs from the [specification](../SPEC.md), the specification wins.
 
 All numbers are little-endian, and every region starts at a multiple of 16 bytes.

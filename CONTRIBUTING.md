@@ -13,9 +13,15 @@ A change to the specification must also update:
 - [`SPEC.md`](SPEC.md), including its history;
 - [`CHANGELOG.md`](CHANGELOG.md);
 - [oxp-verify](https://github.com/OunceGang/oxp-verify), if it changes what is valid, and then the version linked in `tools/`;
-- the affected documents in `docs/`.
+- the affected documents in `docs/`, and their translations in `i18n/` if you can.
 
 A section type number is never reused with another meaning.
+
+## Translations
+
+The README and the guides are translated in `i18n/`. English is the original: if a translation differs, the English version prevails. The specification is kept only in English, so that there is a single normative text.
+
+Corrections from native speakers are welcome. Do not translate section names, field names, code or the verifier's output.
 
 ## License of contributions
 

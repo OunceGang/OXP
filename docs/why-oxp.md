@@ -1,5 +1,7 @@
 # Why OXP
 
+**English** · [Español](../i18n/es/why-oxp.md) · [Français](../i18n/fr/why-oxp.md) · [Italiano](../i18n/it/why-oxp.md) · [Deutsch](../i18n/de/why-oxp.md) · [Português (Brasil)](../i18n/pt-BR/why-oxp.md) · [简体中文](../i18n/zh-CN/why-oxp.md) · [Русский](../i18n/ru/why-oxp.md)
+
 ## The problem
 
 NUP describes a game as `exefs` plus `romfs`. That is simple and has worked well for loading games, but it leaves out part of what the console uses:

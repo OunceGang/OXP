@@ -1,5 +1,7 @@
 # Implementing OXP
 
+**English** · [Español](../i18n/es/implementing.md) · [Français](../i18n/fr/implementing.md) · [Italiano](../i18n/it/implementing.md) · [Deutsch](../i18n/de/implementing.md) · [Português (Brasil)](../i18n/pt-BR/implementing.md) · [简体中文](../i18n/zh-CN/implementing.md) · [Русский](../i18n/ru/implementing.md)
+
 A practical guide. The normative reference is [SPEC.md](../SPEC.md); the relevant section is given in parentheses.
 
 ## Writing

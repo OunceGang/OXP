@@ -1,5 +1,7 @@
 # OXP: Ounce eXtended Package
 
+**English** · [Español](i18n/es/README.md) · [Français](i18n/fr/README.md) · [Italiano](i18n/it/README.md) · [Deutsch](i18n/de/README.md) · [Português (Brasil)](i18n/pt-BR/README.md) · [简体中文](i18n/zh-CN/README.md) · [Русский](i18n/ru/README.md)
+
 OXP is a file format that stores a complete dump of a Switch or Switch 2 game in **a single `.oxp` file**: game, DLC, languages, logo, manual and signature. The data is compressed, and every part of it can be verified.
 
 It replaces NUP. Earlier drafts were called NEP.
