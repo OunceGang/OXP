@@ -247,7 +247,7 @@ The entries are followed by the name area (concatenated UTF-8 paths) and then th
 
 Canonical payload order: entries MUST be in ascending path order, comparing the full UTF-8 path byte by byte, unsigned and case-sensitive; if one path is a prefix of another, the shorter one comes first. Names and data follow that same order, with no gaps, separators or terminators: the first name starts right after the entries, and the data right after the last name. The same file tree therefore always produces the same payload and the same logical hash.
 
-This model rebuilds a working ExeFS/RomFS, but not necessarily one that is byte-for-byte identical to the original image (that belongs to the exact profile, which is outside v1).
+This model rebuilds a working ExeFS/RomFS, but not necessarily one that is byte-for-byte identical to the original image (preserving the exact image is outside the scope of this version).
 
 ### 8.3 Content by section type
 
@@ -331,7 +331,7 @@ The key size is determined from the main.npdm that follows FsCodeInfo, not from 
 
 Verification (optional for the reader; mandatory for a writer that declares state 0x00): the signature is RSA-PSS with SHA-256 over the hash in field 0x180. The public key modulus is inside the ACID block, at offset 0x100 (RSA-2048, 0x100 bytes) or 0x180 (RSA-3072, 0x180 bytes). This check proves that FsCodeInfo and main.npdm belong together; it does not prove that the rest of the Code section is intact, which is covered by the package hashes.
 
-Note (non-normative): this layout and this verification are the ones SeedSwap uses with games installed on the console.
+Note (non-normative): this layout and this verification are the ones SeedSwap uses with games installed on the console. They have also been checked with the dump of a Switch 2 game that uses RSA-3072; RSA-2048 has yet to be checked with a real dump.
 
 ## 12. Compression, blocks and deduplication
 
@@ -444,7 +444,7 @@ Fields marked "Reserved" MUST be written as zeros by the generator and MUST be i
 
 ## 20. Reference implementation
 
-There is no complete reference implementation yet. This repository includes a verifier, [`tools/oxp-verify.mjs`](tools/oxp-verify.mjs), which checks integrity and conformance but does not write or extract packages.
+There is no complete reference implementation yet. There is a verifier, [oxp-verify](https://github.com/OunceGang/oxp-verify), which checks integrity and conformance but does not write or extract packages.
 
 If the verifier and this specification disagree, the specification prevails.
 

@@ -1,0 +1,4 @@
+[submodule "tools/oxp-verify"]
+	path = tools/oxp-verify
+	url = ../oxp-verify.git
+	branch = main

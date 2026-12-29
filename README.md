@@ -16,10 +16,13 @@ NUP describes a game as two folders, `exefs` and `romfs`, but the console works 
 | Manual and legal information | No defined place | Their own sections |
 | Code signature | Not stored | Stored next to `main.npdm`, with its state declared |
 | Switch 2 Edition | One base game per file | Both programs, A and B |
-| Compression | KaiDump writes them uncompressed | zstd, in blocks |
-| Repeated data | — | Can be stored only once |
+| Damage detection | Per file | Per block, so you know exactly what is affected |
+| Compression | Per file and optional; KaiDump does not use it | zstd, in blocks that can be read independently |
+| Repeated data | Located per file | Identical blocks can be stored only once |
+| Damaged index | No second copy | A copy at the end of the file |
+| Same game, different tools | File order is up to each tool | Fixed order and a content-based identity |
 
-The full explanation is in [Why OXP](docs/why-oxp.md).
+NUP is still ahead in one important way: tools that load it already exist. The full comparison, including where NUP is better, is in [Why OXP](docs/why-oxp.md).
 
 ## What is inside an `.oxp`
 
@@ -35,45 +38,48 @@ Copy of the index     for recovery if the first one is damaged
 
 ## Verify a file
 
-You need Node 22.15 or later. There is nothing else to install.
+The verifier has its own repository, [oxp-verify](https://github.com/OunceGang/oxp-verify), linked here under `tools/`. You need Node 22.15 or later; it has no other dependencies.
 
 ```bash
-node tools/oxp-verify.mjs game.oxp
+git clone --recurse-submodules https://github.com/OunceGang/OXP.git
+cd OXP
+node tools/oxp-verify/oxp-verify.mjs game.oxp
 ```
 
-It ends with `VALID` or `INVALID` and, if there is damage, lists the affected files. See [The verifier](docs/verifier.md) for details.
+If you already cloned this repository and `tools/oxp-verify` is empty, run `git submodule update --init`.
+
+It ends with `VALID` or `INVALID` and, if there is damage, lists the affected files.
 
 ## Documentation
 
 | Document | What it is for |
 | :--- | :--- |
-| [Why OXP](docs/why-oxp.md) | Reasons, design decisions and limits |
+| [Why OXP](docs/why-oxp.md) | Reasons, comparison with NUP, design decisions and limits |
 | [Inside an OXP file](docs/structure.md) | A tour of the format, without reading the whole specification |
 | [Implementing OXP](docs/implementing.md) | A guide to writing or reading `.oxp` files |
-| [The verifier](docs/verifier.md) | Usage, results and what it does not check |
 | [Specification](SPEC.md) | The normative reference, byte by byte |
 | [Changelog](CHANGELOG.md) | Version history |
 | [Contributing](CONTRIBUTING.md) | Proposing changes, tests and dumps |
+| [oxp-verify](https://github.com/OunceGang/oxp-verify) | The verifier: usage, results and what it does not check |
 
 ## Tool support
 
 | Tool | Writes OXP | Reads OXP |
 | :--- | :--- | :--- |
 | KaiDump (development version) | Yes | No |
-| `oxp-verify.mjs` | No | Yes, only to verify |
+| [oxp-verify](https://github.com/OunceGang/oxp-verify) | No | Yes, only to verify |
 
 A real dump of a Switch 2 game (75,238 data files) takes 7.83 GiB, down from about 8.56 GiB uncompressed, and passes every check. It was made before the format was renamed and then converted to OXP, which only changes the header.
 
 ## What OXP does not do
 
 - It is not an installation format: the console cannot open an `.oxp` directly.
-- It does not give access to online play or prevent a ban.
 - It does not store tickets, cartridge certificates or console keys.
 
-This repository contains only documentation and tools. It does not include games, keys or firmware, and they are not accepted here.
+This repository contains only documentation and a link to the verifier. It does not include games, keys or firmware, and they are not accepted here.
 
 ## License
 
-OXP is a public and free specification. Everything in this repository, including the specification, the guides and the verifier, is under the [MIT license](LICENSE): anyone can use, implement, modify and share it, for any purpose.
+OXP is a public and free specification. Everything in this repository, including the specification and the guides, is under the [MIT license](LICENSE): anyone can use, implement, modify and share it, for any purpose.
 
 Please use the name OXP and the `.oxp` extension only for files and tools that follow the [specification](SPEC.md). If you change the format in an incompatible way, give it another name and another magic, so that nobody mistakes one for the other. This is a request, not an extra license condition.

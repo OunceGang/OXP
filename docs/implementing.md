@@ -56,6 +56,6 @@ This has been checked with a real Switch 2 game (RSA-3072, 32-byte salt). RSA-20
 
 ## Testing your implementation
 
-- Run the files you generate through the [verifier](verifier.md).
+- Run the files you generate through [oxp-verify](https://github.com/OunceGang/oxp-verify).
 - Cover cases T1 to T11 (16).
 - Package the same content with two compression levels: the identity must be the same (22).

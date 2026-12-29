@@ -12,7 +12,7 @@ A change to the specification must also update:
 
 - [`SPEC.md`](SPEC.md), including its history;
 - [`CHANGELOG.md`](CHANGELOG.md);
-- `tools/oxp-verify.mjs`, if it changes what is valid;
+- [oxp-verify](https://github.com/OunceGang/oxp-verify), if it changes what is valid, and then the version linked in `tools/`;
 - the affected documents in `docs/`.
 
 A section type number is never reused with another meaning.
